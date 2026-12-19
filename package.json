@@ -1,0 +1,20 @@
+{
+  "name": "sabera-newspaper",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 8766 --strictPort",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc",
+    "test": "node --disable-warning=ExperimentalWarning --test \"test/*.test.ts\"",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/web-bluetooth": "^0.0.22",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "wrangler": "^4.176.0"
+  }
+}

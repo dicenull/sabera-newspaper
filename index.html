@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SABERA 大画面新聞</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&display=swap">
+<script>
+  // 描画前にテーマを決めて、読み込み時のちらつきを防ぐ
+  document.documentElement.dataset.theme = localStorage.getItem('theme') ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script>
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<main class="app">
+  <header class="top">
+    <h1>SABERA 大画面新聞</h1>
+    <span id="status" class="chip">未接続（矢印キーかドラッグで見回せます）</span>
+    <button id="theme" class="btn btn-outlined" type="button"></button>
+  </header>
+  <div class="actions">
+    <button id="connect" class="btn btn-filled">グラスに接続</button>
+    <button id="disconnect" class="btn btn-outlined" disabled>切断</button>
+    <button id="recenter" class="btn btn-outlined">正面に戻す</button>
+    <button id="drift" class="btn btn-outlined">ドリフト補正（3秒静止）</button>
+    <button id="capture" class="btn btn-outlined" disabled>画面を撮る</button>
+    <span id="notice" class="notice">グラスをダブルタップしてもドリフト補正を始められます。</span>
+  </div>
+  <div class="layout">
+    <section class="views">
+      <figure class="card card-glass"><canvas id="glass" width="576" height="360"></canvas></figure>
+      <figure class="card"><canvas id="map"></canvas></figure>
+    </section>
+    <aside class="card settings">
+      <h2>表示</h2>
+      <div class="fields">
+        <label class="field"><span>文字幅（px）</span><input id="font" type="number" value="28" min="8" max="64"></label>
+        <label class="field"><span>行送り（px）</span><input id="line" type="number" value="38" min="8" max="80"></label>
+        <label class="field"><span>上限（バイト）</span><input id="maxBytes" type="number" value="400" min="30" max="500" step="10"></label>
+      </div>
+      <label class="check"><input id="calib" type="checkbox"> 較正パターン</label>
+      <p id="calibHelp" class="hint" hidden>
+        グラスで、数字が「１２３４５６７８９０」の10文字ずつ3行で折り返し、右のＡ〜Ｆが隙間なく続き、4行目が同じ間隔で並ぶまで、文字幅と行送りを変えてください。
+      </p>
+      <h2>動き</h2>
+      <div class="fields">
+        <label class="field"><span>感度（px/度）</span><input id="ppd" type="number" value="20" min="1" max="100"></label>
+        <label class="field"><span>揺れ止め（度）</span><input id="dead" type="number" value="0.5" min="0" max="5" step="0.1"></label>
+        <label class="field"><span>先読み（ms）</span><input id="lead" type="number" value="100" min="0" max="500" step="10"></label>
+        <label class="field"><span>なめらかさ（ms）</span><input id="tau" type="number" value="80" min="0" max="500" step="10"></label>
+        <label class="field"><span>送信間隔（ms）</span><input id="gap" type="number" value="200" min="0" max="2000" step="10"></label>
+      </div>
+      <div class="checks">
+        <label class="check"><input id="invX" type="checkbox" checked> 左右反転</label>
+        <label class="check"><input id="invY" type="checkbox" checked> 上下反転</label>
+      </div>
+    </aside>
+  </div>
+</main>
+<dialog id="shot">
+  <form method="dialog">
+    <canvas id="shotCanvas"></canvas>
+    <div class="dialog-actions">
+      <a id="shotSave" class="btn btn-filled" download>PNG を保存</a>
+      <button class="btn btn-outlined">閉じる</button>
+    </div>
+  </form>
+</dialog>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
